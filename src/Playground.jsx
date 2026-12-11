@@ -21,7 +21,7 @@ const Playground = () => {
   return (
     <Box component="section" aria-labelledby="playground-heading">
       <Typography id="playground-heading" component="h2" variant="h5" sx={{ mb: 2 }}>
-        Playground
+        Debouncing Example
       </Typography>
       <Paper
         variant="outlined"

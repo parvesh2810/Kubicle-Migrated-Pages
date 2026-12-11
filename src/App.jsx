@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Card, CardContent, Container, Tab, Tabs, Typography } from '@mui/material';
 import Playground from './Playground.jsx';
+import ReverseStringwithCustomHook from './ReverseStringwithCustomHook.jsx';
 
 const images = [
   { file: 'Data Exports Page.png', alt: 'Data Exports Page' },
@@ -93,7 +94,7 @@ function MediaGallery() {
 }
 
 function App() {
-  const [activeTab, setActiveTab] = useState(1);
+  const [activeTab, setActiveTab] = useState(0);
 
   return (
     <Container component="main" maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
@@ -107,7 +108,8 @@ function App() {
         sx={{ mb: 4, borderBottom: 1, borderColor: 'divider' }}
       >
         <Tab id="main-tab-gallery" aria-controls="main-panel-gallery" label="Media Gallery" />
-        <Tab id="main-tab-playground" aria-controls="main-panel-playground" label="Playground" />
+        {/* <Tab id="main-tab-playground" aria-controls="main-panel-playground" label="Playground" /> */}
+        {/* <Tab id="main-tab-reverse-string" aria-controls="main-panel-reverse-string" label="Reverse String" /> */}
       </Tabs>
       <Box
         role="tabpanel"
@@ -124,6 +126,14 @@ function App() {
         hidden={activeTab !== 1}
       >
         {activeTab === 1 && <Playground />}
+      </Box>
+      <Box
+        role="tabpanel"
+        id="main-panel-reverse-string"
+        aria-labelledby="main-tab-reverse-string"
+        hidden={activeTab !== 2}
+      >
+        {activeTab === 2 && <ReverseStringwithCustomHook />}
       </Box>
     </Container>
   );
