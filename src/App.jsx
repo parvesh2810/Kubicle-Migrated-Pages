@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, Card, CardContent, Container, Tab, Tabs, Typography } from '@mui/material';
 import Playground from './Playground.jsx';
 import ReverseStringwithCustomHook from './ReverseStringwithCustomHook.jsx';
+import FeedbackPage from './FeedbackPage.jsx';
 
 const images = [
   { file: 'Data Exports Page.png', alt: 'Data Exports Page' },
@@ -99,17 +100,22 @@ function App() {
   return (
     <Container component="main" maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
       <Typography component="h1" variant="h4" sx={{ mb: 2 }}>
-        Kubicle Migrated Pages
+        Parvesh Jain Work Samples
+      </Typography>
+      <Typography component="p" variant="body1" sx={{ mb: 4 }}>
+        This is a collection of work samples demonstrating work in Kubicle.
       </Typography>
       <Tabs
         value={activeTab}
         onChange={(_, value) => setActiveTab(value)}
+        variant="scrollable"
         aria-label="Main pages"
         sx={{ mb: 4, borderBottom: 1, borderColor: 'divider' }}
       >
-        <Tab id="main-tab-gallery" aria-controls="main-panel-gallery" label="Media Gallery" />
+        <Tab id="main-tab-gallery" aria-controls="main-panel-gallery" label="Kubicle Migrated Pages" />
         {/* <Tab id="main-tab-playground" aria-controls="main-panel-playground" label="Playground" /> */}
         {/* <Tab id="main-tab-reverse-string" aria-controls="main-panel-reverse-string" label="Reverse String" /> */}
+        {/* <Tab id="main-tab-feedback" aria-controls="main-panel-feedback" label="Feedback & Ratings" /> */}
       </Tabs>
       <Box
         role="tabpanel"
@@ -134,6 +140,14 @@ function App() {
         hidden={activeTab !== 2}
       >
         {activeTab === 2 && <ReverseStringwithCustomHook />}
+      </Box>
+      <Box
+        role="tabpanel"
+        id="main-panel-feedback"
+        aria-labelledby="main-tab-feedback"
+        hidden={activeTab !== 3}
+      >
+        {activeTab === 3 && <FeedbackPage />}
       </Box>
     </Container>
   );
